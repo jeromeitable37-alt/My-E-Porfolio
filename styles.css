@@ -3727,3 +3727,12 @@ html.js-ready .reveal.visible {
   .section-title h2, h1, h2, h3, h4 { color: #111 !important; }
   a { color: #111 !important; text-decoration: underline !important; }
 }
+
+
+/* Portfolio Artifact #8 - assertive communication cover */
+.activity-cover-assertive::before {
+  background:
+    radial-gradient(circle at 16% 82%, rgba(255, 205, 128, .2), transparent 35%),
+    radial-gradient(circle at 84% 18%, rgba(115, 230, 255, .3), transparent 36%),
+    linear-gradient(135deg, #15172f 0%, #352061 48%, #102b38 100%);
+}

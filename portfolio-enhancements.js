@@ -24,6 +24,7 @@
     empathy: { period: 'Midterm', subject: 'IC 3', date: '2026-10-02', skills: ['Empathy', 'Perspective-taking', 'Listening'] },
     stress: { period: 'Midterm', subject: 'IC 3', date: '', skills: ['Self-awareness', 'Emotional management', 'Stress management'] },
     communication: { period: 'Midterm', subject: 'IC 3', date: '', skills: ['Communication', 'Active listening', 'Feedback'] },
+    assertive: { period: 'Midterm', subject: 'IC 3', date: '2026-10-20', skills: ['Communication', 'Assertiveness', 'Active listening', 'Boundary setting'] },
     ei: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-awareness', 'Emotional management'] },
     activity11: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-awareness', 'Emotional management', 'Reflection'] },
     self: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-management', 'Responsibility', 'Emotional management'] },
@@ -61,6 +62,7 @@
       if (title.includes('walking in someone else')) return 'empathy';
       if (title.includes('stress') || title.includes('emotional management plan')) return 'stress';
       if (title.includes('communication skills')) return 'communication';
+      if (title.includes('assertive communication')) return 'assertive';
     }
     return card.dataset.modal || '';
   }
