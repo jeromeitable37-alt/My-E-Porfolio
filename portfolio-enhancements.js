@@ -25,7 +25,7 @@
     stress: { period: 'Midterm', subject: 'IC 3', date: '', skills: ['Self-awareness', 'Emotional management', 'Stress management'] },
     communication: { period: 'Midterm', subject: 'IC 3', date: '', skills: ['Communication', 'Active listening', 'Feedback'] },
     assertive: { period: 'Midterm', subject: 'IC 3', date: '2026-10-20', skills: ['Communication', 'Assertiveness', 'Active listening', 'Boundary setting'] },
-    differences: { period: 'Midterm', subject: 'IC 3', date: '2026-11-09', skills: ['Cultural awareness', 'Empathy', 'Cross-cultural communication', 'Open-mindedness', 'Active listening'] },
+    differences: { period: 'Finals', subject: 'IC 3', date: '2026-11-09', skills: ['Cultural awareness', 'Empathy', 'Cross-cultural communication', 'Open-mindedness', 'Active listening'] },
     ei: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-awareness', 'Emotional management'] },
     activity11: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-awareness', 'Emotional management', 'Reflection'] },
     self: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-management', 'Responsibility', 'Emotional management'] },
@@ -128,6 +128,7 @@
           "<div class='dashboard-metric'><strong id='metricTotal'>0</strong><span>Total activities</span></div>" +
           "<div class='dashboard-metric'><strong id='metricPrelim'>0</strong><span>Prelim outputs</span></div>" +
           "<div class='dashboard-metric'><strong id='metricMidterm'>0</strong><span>Midterm outputs</span></div>" +
+          "<div class='dashboard-metric'><strong id='metricFinals'>0</strong><span>Finals outputs</span></div>" +
           "<div class='dashboard-metric'><strong id='metricIC2'>0</strong><span>IC 2 activities</span></div>" +
           "<div class='dashboard-metric'><strong id='metricIC3'>0</strong><span>IC 3 activities</span></div>" +
         "</div><div class='favorites-shelf' id='favoritesShelf' hidden></div>" +
@@ -135,7 +136,7 @@
       "<section class='activity-explorer' aria-label='Find and manage activities'>" +
         "<div class='explorer-search'><label for='activitySearch'>Find an activity</label><div class='search-field-wrap'><span aria-hidden='true'>⌕</span><input id='activitySearch' type='search' placeholder='Search title, subject, or skill…' autocomplete='off'><kbd>SEARCH</kbd></div></div>" +
         "<div class='explorer-selects'>" +
-          "<label for='periodFilter'>Period<select id='periodFilter'><option value='all'>All periods</option><option value='Prelim'>Prelim</option><option value='Midterm'>Midterm</option><option value='Other'>Other activities</option></select></label>" +
+          "<label for='periodFilter'>Period<select id='periodFilter'><option value='all'>All periods</option><option value='Prelim'>Prelim</option><option value='Midterm'>Midterm</option><option value='Finals'>Finals</option><option value='Other'>Other activities</option></select></label>" +
           "<label for='subjectFilter'>Subject<select id='subjectFilter'><option value='all'>All subjects</option><option value='IC 2'>IC 2</option><option value='IC 3'>IC 3</option><option value='Values'>Values</option><option value='Career'>Career</option></select></label>" +
           "<button type='button' id='favoritesFilterBtn' class='utility-chip' aria-pressed='false'>☆ Saved only</button>" +
         "</div>" +
@@ -154,7 +155,7 @@
   if (grid && !$('#learningTimeline')) {
     grid.insertAdjacentHTML('afterend',
       "<section class='learning-timeline' id='learningTimeline' aria-labelledby='timelineTitle'>" +
-        "<div class='feature-section-heading'><div><p class='kicker'>FROM PRELIM TO MIDTERM</p><h3 id='timelineTitle'>My learning journey.</h3></div><p>Grouped by period. Dates appear only where they are available in the portfolio records.</p></div>" +
+        "<div class='feature-section-heading'><div><p class='kicker'>FROM PRELIM TO FINALS</p><h3 id='timelineTitle'>My learning journey.</h3></div><p>Grouped by period. Dates appear only where they are available in the portfolio records.</p></div>" +
         "<div class='timeline-list' id='timelineList'></div>" +
       "</section>" +
       "<section class='skills-map' id='skillsMap' aria-labelledby='skillsMapTitle'>" +
@@ -207,6 +208,7 @@
     set('metricTotal', cards.length);
     set('metricPrelim', cards.filter(card => card.dataset.period === 'Prelim').length);
     set('metricMidterm', cards.filter(card => card.dataset.period === 'Midterm').length);
+    set('metricFinals', cards.filter(card => card.dataset.period === 'Finals').length);
     set('metricIC2', cards.filter(card => card.dataset.subject === 'IC 2').length);
     set('metricIC3', cards.filter(card => card.dataset.subject === 'IC 3').length);
   }
@@ -437,7 +439,7 @@
     const list = $('#timelineList');
     if (!list) return;
     list.replaceChildren();
-    const order = { Prelim: 0, Midterm: 1, Other: 2 };
+    const order = { Prelim: 0, Midterm: 1, Finals: 2, Other: 3 };
     const sorted = cards.slice().sort((a, b) => {
       const aa = metaFor(a), bb = metaFor(b);
       return (order[aa.period] ?? 3) - (order[bb.period] ?? 3) ||
