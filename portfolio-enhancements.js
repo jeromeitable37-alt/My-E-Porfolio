@@ -25,6 +25,7 @@
     stress: { period: 'Midterm', subject: 'IC 3', date: '', skills: ['Self-awareness', 'Emotional management', 'Stress management'] },
     communication: { period: 'Midterm', subject: 'IC 3', date: '', skills: ['Communication', 'Active listening', 'Feedback'] },
     assertive: { period: 'Midterm', subject: 'IC 3', date: '2026-10-20', skills: ['Communication', 'Assertiveness', 'Active listening', 'Boundary setting'] },
+    differences: { period: 'Midterm', subject: 'IC 3', date: '2026-11-09', skills: ['Cultural awareness', 'Empathy', 'Cross-cultural communication', 'Open-mindedness', 'Active listening'] },
     ei: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-awareness', 'Emotional management'] },
     activity11: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-awareness', 'Emotional management', 'Reflection'] },
     self: { period: 'Prelim', subject: 'IC 2', date: '', skills: ['Self-management', 'Responsibility', 'Emotional management'] },
@@ -63,6 +64,7 @@
       if (title.includes('stress') || title.includes('emotional management plan')) return 'stress';
       if (title.includes('communication skills')) return 'communication';
       if (title.includes('assertive communication')) return 'assertive';
+      if (title.includes('understanding beyond differences')) return 'differences';
     }
     return card.dataset.modal || '';
   }

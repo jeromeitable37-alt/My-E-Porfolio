@@ -3736,3 +3736,12 @@ html.js-ready .reveal.visible {
     radial-gradient(circle at 84% 18%, rgba(115, 230, 255, .3), transparent 36%),
     linear-gradient(135deg, #15172f 0%, #352061 48%, #102b38 100%);
 }
+
+
+/* Portfolio Artifact #9 — understanding beyond differences cover */
+.activity-cover-differences::before {
+  background:
+    radial-gradient(circle at 16% 82%, rgba(251, 196, 128, .22), transparent 36%),
+    radial-gradient(circle at 84% 18%, rgba(115, 230, 255, .3), transparent 38%),
+    linear-gradient(135deg, #162a36 0%, #294b64 48%, #342052 100%);
+}
